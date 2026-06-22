@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Keyword Matcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Resume Keyword Matcher</h1>
+      <p class="subtitle">Rule-based skill-gap analysis between a resume and a job description. No ML &mdash; it matches against a curated tech-skill dictionary.</p>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label>Resume</label>
+        <div class="tabs">
+          <button type="button" class="tab active" data-mode="file">Upload file</button>
+          <button type="button" class="tab" data-mode="text">Paste text</button>
+        </div>
+
+        <div id="file-input" class="input-mode">
+          <input type="file" id="resume_file" accept=".pdf,.txt">
+          <p class="hint">PDF or TXT, max 5 MB.</p>
+        </div>
+
+        <div id="text-input" class="input-mode hidden">
+          <textarea id="resume_text" rows="8" placeholder="Paste your resume text here..."></textarea>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="job_description">Job description</label>
+        <textarea id="job_description" rows="8" placeholder="Paste the job description here..."></textarea>
+      </div>
+
+      <button type="button" id="analyze-btn" class="primary">Analyze</button>
+      <p id="error" class="error hidden"></p>
+    </section>
+
+    <section id="results" class="card hidden">
+      <div class="score-row">
+        <div class="score-ring">
+          <span id="score-value">0%</span>
+          <span class="score-label">skill coverage</span>
+        </div>
+        <div class="score-meta">
+          <p><strong id="matched-count">0</strong> of <strong id="job-count">0</strong> required skills found</p>
+          <p class="muted">Coverage = matched job skills / total job skills.</p>
+        </div>
+      </div>
+
+      <div class="columns">
+        <div>
+          <h3>Matched skills</h3>
+          <div id="matched-chips" class="chips"></div>
+        </div>
+        <div>
+          <h3>Missing skills</h3>
+          <div id="missing-chips" class="chips"></div>
+        </div>
+      </div>
+
+      <h3>Suggestions</h3>
+      <ul id="suggestions"></ul>
+
+      <h3>Top keywords in the posting</h3>
+      <div id="keywords" class="chips muted-chips"></div>
+    </section>
+  </main>
+
+  <script>
+    // --- input mode toggle ---
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const mode = tab.dataset.mode;
+      document.getElementById("file-input").classList.toggle("hidden", mode !== "file");
+      document.getElementById("text-input").classList.toggle("hidden", mode !== "text");
+    }));
+
+    const errorEl = document.getElementById("error");
+    const resultsEl = document.getElementById("results");
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.remove("hidden");
+      resultsEl.classList.add("hidden");
+    }
+
+    function chip(text, kind) {
+      const span = document.createElement("span");
+      span.className = "chip " + kind;
+      span.textContent = text;
+      return span;
+    }
+
+    document.getElementById("analyze-btn").addEventListener("click", async () => {
+      errorEl.classList.add("hidden");
+      const form = new FormData();
+      form.append("job_description", document.getElementById("job_description").value);
+
+      const fileMode = document.querySelector(".tab.active").dataset.mode === "file";
+      if (fileMode) {
+        const f = document.getElementById("resume_file").files[0];
+        if (f) form.append("resume_file", f);
+      } else {
+        form.append("resume_text", document.getElementById("resume_text").value);
+      }
+
+      const btn = document.getElementById("analyze-btn");
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+      try {
+        const res = await fetch("/analyze", { method: "POST", body: form });
+        const data = await res.json();
+        if (!res.ok) { showError(data.error || "Something went wrong."); return; }
+        render(data);
+      } catch (e) {
+        showError("Network error: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze";
+      }
+    });
+
+    function render(data) {
+      document.getElementById("score-value").textContent = data.match_score + "%";
+      document.getElementById("matched-count").textContent = data.matched_skills.length;
+      document.getElementById("job-count").textContent = data.job_skill_count;
+
+      const ring = document.querySelector(".score-ring");
+      ring.style.setProperty("--pct", data.match_score);
+
+      const matched = document.getElementById("matched-chips");
+      matched.innerHTML = "";
+      if (data.matched_skills.length === 0) matched.innerHTML = "<span class='muted'>none</span>";
+      data.matched_skills.forEach(s => matched.appendChild(chip(s, "good")));
+
+      const missing = document.getElementById("missing-chips");
+      missing.innerHTML = "";
+      if (data.missing_skills.length === 0) missing.innerHTML = "<span class='muted'>none</span>";
+      data.missing_skills.forEach(s => missing.appendChild(chip(s, "bad")));
+
+      const sugg = document.getElementById("suggestions");
+      sugg.innerHTML = "";
+      data.suggestions.forEach(t => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        sugg.appendChild(li);
+      });
+
+      const kw = document.getElementById("keywords");
+      kw.innerHTML = "";
+      data.top_job_keywords.forEach(k => kw.appendChild(chip(k, "neutral")));
+
+      resultsEl.classList.remove("hidden");
+      resultsEl.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

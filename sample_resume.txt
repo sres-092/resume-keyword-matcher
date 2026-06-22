@@ -1,0 +1,39 @@
+Jane Doe
+jane.doe@email.com | github.com/janedoe | linkedin.com/in/janedoe
+
+EDUCATION
+B.S. Computer Science — State University, May 2025
+GPA: 3.7 / 4.0 | Dean's List 3 semesters
+
+SKILLS
+Languages: Python, JavaScript, Java, SQL, HTML, CSS
+Frameworks: React, Flask, Node.js, Express
+Tools: Git, GitHub, VS Code, Postman, Linux
+Databases: MySQL, MongoDB, PostgreSQL
+Other: REST API design, Agile/Scrum, unit testing, pytest
+
+PROJECTS
+
+Resume Keyword Matcher (Python, Flask)
+- Built a web app that compares resumes against job descriptions using keyword matching
+- Extracted text from PDFs using pdfplumber; processed text with tokenization and dictionary matching
+- Deployed on a local Flask server
+
+E-Commerce Platform (React, Node.js, MongoDB)
+- Designed and built a full-stack shopping app with user authentication and payment integration
+- Used JWT for secure authentication; integrated Stripe API for payments
+
+Data Analysis Dashboard (Python, Pandas, Matplotlib)
+- Analyzed a 50,000-row sales dataset to identify revenue trends and seasonal patterns
+- Created interactive visualizations; wrote an automated pytest suite
+
+EXPERIENCE
+
+Software Engineering Intern — TechStartup Inc. (June 2024 – Aug 2024)
+- Developed REST APIs in Python/Flask consumed by 3 internal teams
+- Fixed 15+ bugs in production, improving uptime from 99.1% to 99.8%
+- Participated in daily standups, sprint planning, and code reviews in an Agile team
+
+COURSEWORK
+Data Structures & Algorithms, Operating Systems, Database Systems,
+Machine Learning Fundamentals, Software Engineering, Computer Networks

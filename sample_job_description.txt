@@ -1,0 +1,30 @@
+Software Engineering Intern — AI/ML Team
+
+About the Role:
+We are looking for a motivated Software Engineering Intern to join our AI/ML team. You will work
+closely with senior engineers to build and improve our machine learning infrastructure and data pipelines.
+
+Responsibilities:
+- Build and maintain REST APIs using Python and Flask or FastAPI
+- Write clean, well-tested code with pytest and follow TDD practices
+- Work with large datasets using Pandas, NumPy, and SQL
+- Collaborate with the data science team on machine learning model deployment
+- Contribute to CI/CD pipelines using GitHub Actions and Docker
+- Participate in Agile/Scrum ceremonies (standups, sprint planning, retrospectives)
+
+Required Qualifications:
+- Proficiency in Python (required) and JavaScript (preferred)
+- Experience with machine learning libraries: scikit-learn, TensorFlow, or PyTorch
+- Familiarity with SQL databases (PostgreSQL or MySQL)
+- Knowledge of data structures and algorithms
+- Experience with Git and GitHub for version control
+- Strong problem-solving and communication skills
+
+Preferred Qualifications:
+- Experience with cloud platforms (AWS, GCP, or Azure)
+- Knowledge of Docker and containerization
+- Contributions to open-source projects
+- Experience with NLP or computer vision projects
+- Familiarity with React or other frontend frameworks
+
+Tech Stack: Python, Flask, PostgreSQL, Docker, AWS, scikit-learn, Pandas, NumPy, React, GitHub Actions
